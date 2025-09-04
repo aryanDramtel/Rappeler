@@ -1,0 +1,59 @@
+[versions]
+agp = "8.12.2"
+kotlin = "2.0.21"
+# Ensure this is compatible with your Kotlin version (2.0.21) - check official Android/Jetpack Compose docs
+# For Kotlin 2.0.0, it's 1.5.13. This should be close.
+kotlinCompilerExtensionVersion = "1.5.13"
+coreKtx = "1.10.1"
+junit = "4.13.2"
+junitVersion = "1.1.5"
+espressoCore = "3.5.1"
+appcompat = "1.6.1" # Can often be removed if fully on Compose for UI
+material = "1.10.0" # This is for Material Design Components (XML), not Material 3 (Compose)
+androidxNavigationCompose = "2.7.7"
+constraintlayout = "2.1.4" # Can often be removed if fully on Compose
+navigationFragmentKtx = "2.6.0" # For XML/Fragment navigation, consider Compose Navigation
+navigationUiKtx = "2.6.0" # For XML/Fragment navigation
+
+# Jetpack Compose versions
+androidxComposeBom = "2024.06.00" # Check for the latest BOM version
+androidxActivityCompose = "1.9.0" # Check for latest
+androidxLifecycleRuntimeKtx = "2.8.3" # Check for latest
+androidxLifecycleViewmodelCompose = "2.8.3"
+
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+
+# Commenting out libraries typically replaced by Jetpack Compose
+# androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+# androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+# androidx-navigation-fragment-ktx = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigationFragmentKtx" }
+# androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigationUiKtx" }
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "androidxNavigationCompose" }
+# Jetpack Compose
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "androidxComposeBom" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "androidxActivityCompose" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "androidxLifecycleRuntimeKtx" }
+
+androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "androidxLifecycleViewmodelCompose" }
+
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" } # Version managed by BOM
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" } # Version managed by BOM
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" } # Version managed by BOM (for debug builds)
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" } # Version managed by BOM
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" } # Version managed by BOM (use this for Compose Material Design)
+
+# For testing Compose (optional, add if needed)
+# androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" } # Version managed by BOM
+# androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" } # Version managed by BOM (for debug builds)
+
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+# Jetpack Compose compiler plugin (though often applied in build.gradle.kts directly)
+org-jetbrains-kotlin-plugin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
